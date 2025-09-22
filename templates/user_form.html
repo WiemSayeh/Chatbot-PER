@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chatbot Psy Test</title>
+</head>
+<body>
+    <h2>Chatbot Psychiatre - Formulaire de personnalisation</h2>
+    <form method="POST">
+        <label>Nom de l'utilisateur :</label><br>
+        <input type="text" name="user_id" required><br><br>
+
+        <label>Genre :</label><br>
+        <select name="gender">
+            <option value="femme">Femme</option>
+            <option value="homme">Homme</option>
+            <option value="autre">Autre</option>
+        </select><br><br>
+
+        <label>Date de naissance :</label><br>
+        <input type="date" name="birth_date"><br><br>
+
+        <label>Condition (ex: anxiété, stress) :</label><br>
+        <input type="text" name="condition"><br><br>
+
+        <label>Préférences :</label><br>
+        <input type="checkbox" name="preferences" value="musique"> Musique<br>
+        <input type="checkbox" name="preferences" value="sport"> Sport<br>
+        <input type="checkbox" name="preferences" value="lecture"> Lecture<br>
+        <input type="checkbox" name="preferences" value="relaxation"> Relaxation<br><br>
+
+        <label>Question :</label><br>
+        <textarea name="question" rows="4" cols="50"></textarea><br><br>
+
+        <input type="submit" value="Envoyer">
+    </form>
+
+    {% if query %}
+        <h3>Requête enrichie générée :</h3>
+        <pre>{{ query }}</pre>
+    {% endif %}
+</body>
+</html>
